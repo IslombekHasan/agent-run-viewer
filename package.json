@@ -6,21 +6,39 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sample-data": "node scripts/generate-sample-runs.mjs",
+    "import-hud": ".venv/bin/python scripts/import_hud_traces.py",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "test-stories": "vitest run --project storybook"
   },
   "dependencies": {
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-a11y": "^11.0.3",
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/addon-vitest": "^11.0.3",
+    "@storybook/nextjs-vite": "^11.0.3",
     "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/browser-playwright": "^4",
+    "@vitest/coverage-v8": "^4",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "playwright": "latest",
+    "storybook": "^11.0.3",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "latest",
+    "vitest": "^4"
   }
 }

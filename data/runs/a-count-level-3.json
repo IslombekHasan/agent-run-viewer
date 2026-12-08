@@ -1,0 +1,47 @@
+{
+  "id": "a-count-level-3",
+  "task": {
+    "id": "count-level-3",
+    "prompt": "How many open items are on Level 3? Answer with a number."
+  },
+  "agent": {
+    "name": "Agent A",
+    "model": "sample-model-a"
+  },
+  "startedAt": "2026-12-08T09:04:00.000Z",
+  "durationMs": 2900,
+  "outcome": "failure",
+  "reward": 0,
+  "graderNote": "Answered 3; the right answer is 2. It counted the resolved item.",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "steps": [
+    {
+      "index": 0,
+      "atMs": 1700,
+      "screenshot": "/sample-screens/a-count-level-3/0.svg",
+      "thought": "Filter to Level 3.",
+      "action": {
+        "type": "click",
+        "x": 110,
+        "y": 244,
+        "label": "Level 3"
+      },
+      "result": "Showing Level 3 (3 items)"
+    },
+    {
+      "index": 1,
+      "atMs": 2900,
+      "screenshot": "/sample-screens/a-count-level-3/1.svg",
+      "thought": "There are three rows on Level 3.",
+      "action": {
+        "type": "answer",
+        "text": "3"
+      },
+      "result": "Agent answered: 3"
+    }
+  ],
+  "isSample": true
+}

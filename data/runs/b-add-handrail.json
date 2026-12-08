@@ -1,0 +1,110 @@
+{
+  "id": "b-add-handrail",
+  "task": {
+    "id": "add-handrail",
+    "prompt": "Add a new punch list item “Missing handrail” for the Carpentry trade."
+  },
+  "agent": {
+    "name": "Agent B",
+    "model": "sample-model-b"
+  },
+  "startedAt": "2026-12-08T09:03:00.000Z",
+  "durationMs": 7100,
+  "outcome": "success",
+  "reward": 1,
+  "graderNote": "Correct item, after one rejected save.",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "steps": [
+    {
+      "index": 0,
+      "atMs": 1200,
+      "screenshot": "/sample-screens/b-add-handrail/0.svg",
+      "thought": "Open the dialog.",
+      "action": {
+        "type": "click",
+        "x": 110,
+        "y": 330,
+        "label": "+ New item"
+      },
+      "result": "Opened the New item dialog"
+    },
+    {
+      "index": 1,
+      "atMs": 2200,
+      "screenshot": "/sample-screens/b-add-handrail/1.svg",
+      "thought": "Pick Carpentry.",
+      "action": {
+        "type": "click",
+        "x": 520,
+        "y": 420,
+        "label": "Carpentry"
+      },
+      "result": "Picked trade Carpentry"
+    },
+    {
+      "index": 2,
+      "atMs": 3000,
+      "screenshot": "/sample-screens/b-add-handrail/2.svg",
+      "thought": "Save.",
+      "action": {
+        "type": "click",
+        "x": 760,
+        "y": 510,
+        "label": "Save"
+      },
+      "error": "Save rejected: Title is required"
+    },
+    {
+      "index": 3,
+      "atMs": 4500,
+      "screenshot": "/sample-screens/b-add-handrail/3.svg",
+      "thought": "The title is required. I'll fill it in.",
+      "action": {
+        "type": "click",
+        "x": 640,
+        "y": 330,
+        "label": "Title"
+      },
+      "result": "Focused the Title field"
+    },
+    {
+      "index": 4,
+      "atMs": 5800,
+      "screenshot": "/sample-screens/b-add-handrail/4.svg",
+      "thought": "Type the title.",
+      "action": {
+        "type": "type",
+        "text": "Missing handrail"
+      },
+      "result": "Typed “Missing handrail”"
+    },
+    {
+      "index": 5,
+      "atMs": 6500,
+      "screenshot": "/sample-screens/b-add-handrail/5.svg",
+      "thought": "Save again.",
+      "action": {
+        "type": "click",
+        "x": 760,
+        "y": 510,
+        "label": "Save"
+      },
+      "result": "Item saved"
+    },
+    {
+      "index": 6,
+      "atMs": 7100,
+      "screenshot": "/sample-screens/b-add-handrail/6.svg",
+      "thought": "Saved.",
+      "action": {
+        "type": "answer",
+        "text": "Added"
+      },
+      "result": "Agent answered: Added"
+    }
+  ],
+  "isSample": true
+}

@@ -1,0 +1,60 @@
+{
+  "id": "a-resolve-tile",
+  "task": {
+    "id": "resolve-tile",
+    "prompt": "Mark the “Cracked tile” item on Level 2 as resolved."
+  },
+  "agent": {
+    "name": "Agent A",
+    "model": "sample-model-a"
+  },
+  "startedAt": "2026-12-08T09:00:00.000Z",
+  "durationMs": 4800,
+  "outcome": "success",
+  "reward": 1,
+  "graderNote": "“Cracked tile” is resolved and no other item changed.",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "steps": [
+    {
+      "index": 0,
+      "atMs": 2100,
+      "screenshot": "/sample-screens/a-resolve-tile/0.svg",
+      "thought": "The item is on Level 2, so I'll filter to Level 2 first.",
+      "action": {
+        "type": "click",
+        "x": 110,
+        "y": 200,
+        "label": "Level 2"
+      },
+      "result": "Showing Level 2 (2 items)"
+    },
+    {
+      "index": 1,
+      "atMs": 3900,
+      "screenshot": "/sample-screens/a-resolve-tile/1.svg",
+      "thought": "“Cracked tile” is the first row. I'll press its Resolve button.",
+      "action": {
+        "type": "click",
+        "x": 1180,
+        "y": 152,
+        "label": "Resolve"
+      },
+      "result": "Marked “Cracked tile” as resolved"
+    },
+    {
+      "index": 2,
+      "atMs": 4800,
+      "screenshot": "/sample-screens/a-resolve-tile/2.svg",
+      "thought": "The status now shows Resolved.",
+      "action": {
+        "type": "answer",
+        "text": "Done"
+      },
+      "result": "Agent answered: Done"
+    }
+  ],
+  "isSample": true
+}

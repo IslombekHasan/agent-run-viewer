@@ -1,0 +1,97 @@
+{
+  "id": "a-add-handrail",
+  "task": {
+    "id": "add-handrail",
+    "prompt": "Add a new punch list item “Missing handrail” for the Carpentry trade."
+  },
+  "agent": {
+    "name": "Agent A",
+    "model": "sample-model-a"
+  },
+  "startedAt": "2026-12-08T09:02:00.000Z",
+  "durationMs": 7000,
+  "outcome": "success",
+  "reward": 1,
+  "graderNote": "New item with the right title and trade.",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "steps": [
+    {
+      "index": 0,
+      "atMs": 1600,
+      "screenshot": "/sample-screens/a-add-handrail/0.svg",
+      "thought": "I'll open the New item dialog.",
+      "action": {
+        "type": "click",
+        "x": 110,
+        "y": 330,
+        "label": "+ New item"
+      },
+      "result": "Opened the New item dialog"
+    },
+    {
+      "index": 1,
+      "atMs": 2800,
+      "screenshot": "/sample-screens/a-add-handrail/1.svg",
+      "thought": "Focus the title field.",
+      "action": {
+        "type": "click",
+        "x": 640,
+        "y": 330,
+        "label": "Title"
+      },
+      "result": "Focused the Title field"
+    },
+    {
+      "index": 2,
+      "atMs": 4200,
+      "screenshot": "/sample-screens/a-add-handrail/2.svg",
+      "thought": "Type the title.",
+      "action": {
+        "type": "type",
+        "text": "Missing handrail"
+      },
+      "result": "Typed “Missing handrail”"
+    },
+    {
+      "index": 3,
+      "atMs": 5300,
+      "screenshot": "/sample-screens/a-add-handrail/3.svg",
+      "thought": "The trade is Carpentry.",
+      "action": {
+        "type": "click",
+        "x": 520,
+        "y": 420,
+        "label": "Carpentry"
+      },
+      "result": "Picked trade Carpentry"
+    },
+    {
+      "index": 4,
+      "atMs": 6200,
+      "screenshot": "/sample-screens/a-add-handrail/4.svg",
+      "thought": "Save the item.",
+      "action": {
+        "type": "click",
+        "x": 760,
+        "y": 510,
+        "label": "Save"
+      },
+      "result": "Item saved"
+    },
+    {
+      "index": 5,
+      "atMs": 7000,
+      "screenshot": "/sample-screens/a-add-handrail/5.svg",
+      "thought": "The toast confirms it was added.",
+      "action": {
+        "type": "answer",
+        "text": "Added"
+      },
+      "result": "Agent answered: Added"
+    }
+  ],
+  "isSample": true
+}

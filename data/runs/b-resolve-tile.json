@@ -1,0 +1,60 @@
+{
+  "id": "b-resolve-tile",
+  "task": {
+    "id": "resolve-tile",
+    "prompt": "Mark the “Cracked tile” item on Level 2 as resolved."
+  },
+  "agent": {
+    "name": "Agent B",
+    "model": "sample-model-b"
+  },
+  "startedAt": "2026-12-08T09:01:00.000Z",
+  "durationMs": 3500,
+  "outcome": "failure",
+  "reward": 0,
+  "graderNote": "Resolved “Door won't latch” instead of “Cracked tile”.",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "steps": [
+    {
+      "index": 0,
+      "atMs": 1500,
+      "screenshot": "/sample-screens/b-resolve-tile/0.svg",
+      "thought": "Filter to Level 2.",
+      "action": {
+        "type": "click",
+        "x": 110,
+        "y": 200,
+        "label": "Level 2"
+      },
+      "result": "Showing Level 2 (2 items)"
+    },
+    {
+      "index": 1,
+      "atMs": 2800,
+      "screenshot": "/sample-screens/b-resolve-tile/1.svg",
+      "thought": "Resolving the open Level 2 item.",
+      "action": {
+        "type": "click",
+        "x": 1180,
+        "y": 204,
+        "label": "Resolve"
+      },
+      "result": "Marked “Door won't latch” as resolved"
+    },
+    {
+      "index": 2,
+      "atMs": 3500,
+      "screenshot": "/sample-screens/b-resolve-tile/2.svg",
+      "thought": "Item resolved.",
+      "action": {
+        "type": "answer",
+        "text": "Done"
+      },
+      "result": "Agent answered: Done"
+    }
+  ],
+  "isSample": true
+}

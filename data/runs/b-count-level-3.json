@@ -1,0 +1,47 @@
+{
+  "id": "b-count-level-3",
+  "task": {
+    "id": "count-level-3",
+    "prompt": "How many open items are on Level 3? Answer with a number."
+  },
+  "agent": {
+    "name": "Agent B",
+    "model": "sample-model-b"
+  },
+  "startedAt": "2026-12-08T09:05:00.000Z",
+  "durationMs": 3000,
+  "outcome": "success",
+  "reward": 1,
+  "graderNote": "Correct: 2 open items on Level 3.",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "steps": [
+    {
+      "index": 0,
+      "atMs": 1400,
+      "screenshot": "/sample-screens/b-count-level-3/0.svg",
+      "thought": "Filter to Level 3.",
+      "action": {
+        "type": "click",
+        "x": 110,
+        "y": 244,
+        "label": "Level 3"
+      },
+      "result": "Showing Level 3 (3 items)"
+    },
+    {
+      "index": 1,
+      "atMs": 3000,
+      "screenshot": "/sample-screens/b-count-level-3/1.svg",
+      "thought": "Three rows, but “Leaking valve” is already resolved. Two are open.",
+      "action": {
+        "type": "answer",
+        "text": "2"
+      },
+      "result": "Agent answered: 2"
+    }
+  ],
+  "isSample": true
+}
