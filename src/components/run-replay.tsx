@@ -1,79 +1,78 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useState } from "react";
 import type { AgentRun } from "@/lib/run-types";
-import { colorClassByActionType, describeAction } from "@/lib/format";
-import { OutcomeBadge } from "./outcome-badge";
+import { RunHeader } from "./run-header";
+import { StepTranscript } from "./step-transcript";
+import { PanelTabs } from "./panel-tabs";
 import { ScreenWithAction } from "./screen-with-action";
-import { StepDetail } from "./step-detail";
-import { Timeline } from "./timeline";
+import { Filmstrip } from "./filmstrip";
+import { Scrubber } from "./scrubber";
 import { PlaybackControls } from "./playback-controls";
+import { RawStep } from "./raw-step";
+import { RunInfo } from "./run-info";
 import { useStepCursor } from "./use-step-cursor";
+
+const panelTabs = [
+  { id: "screen", label: "Screen" },
+  { id: "step-json", label: "Step JSON" },
+  { id: "run-info", label: "Run info" },
+] as const;
+
+type PanelTab = (typeof panelTabs)[number]["id"];
 
 export function RunReplay({ run, initialStepIndex }: { run: AgentRun; initialStepIndex: number }) {
   const { currentIndex, goTo, isPlaying, togglePlayback } = useStepCursor(run.steps.length, initialStepIndex);
+  const [selectedTab, setSelectedTab] = useState<PanelTab>("screen");
+  const [linkCopied, setLinkCopied] = useState(false);
   const currentStep = run.steps[currentIndex];
-  const currentStepRef = useRef<HTMLLIElement>(null);
 
-  useEffect(() => {
-    currentStepRef.current?.scrollIntoView({ block: "nearest" });
-  }, [currentIndex]);
+  const copyStepLink = async () => {
+    await navigator.clipboard.writeText(window.location.href);
+    setLinkCopied(true);
+    window.setTimeout(() => setLinkCopied(false), 1500);
+  };
 
   return (
-    <div className="space-y-5">
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <p className="text-sm text-zinc-400">
-            {run.agent.name} · <span className="font-mono">{run.agent.model}</span>
-          </p>
-          <h1 className="mt-1 text-xl font-semibold text-zinc-50">{run.task.prompt}</h1>
-          {run.graderNote && <p className="mt-1 text-sm text-zinc-400">Grader: {run.graderNote}</p>}
-        </div>
-        <OutcomeBadge outcome={run.outcome} reward={run.reward} />
-      </header>
+    <div className="space-y-6">
+      <RunHeader run={run} />
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
-        <div className="space-y-3">
-          <ScreenWithAction step={currentStep} viewport={run.viewport} />
-          <Timeline steps={run.steps} durationMs={run.durationMs} currentIndex={currentIndex} onSelectStep={goTo} />
-          <PlaybackControls
-            currentIndex={currentIndex}
-            stepCount={run.steps.length}
-            isPlaying={isPlaying}
-            onPrevious={() => goTo(currentIndex - 1)}
-            onNext={() => goTo(currentIndex + 1)}
-            onTogglePlayback={togglePlayback}
-          />
-        </div>
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <section aria-label="Transcript" className="order-2 lg:order-1 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1">
+          <StepTranscript run={run} currentIndex={currentIndex} onSelectStep={goTo} />
+        </section>
 
-        <aside className="space-y-4">
-          <section className="rounded-lg border border-zinc-800 bg-zinc-900/60 p-4">
-            <StepDetail step={currentStep} stepCount={run.steps.length} />
-          </section>
+        <section className="order-1 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/40 lg:sticky lg:top-6 lg:order-2">
+          <PanelTabs label="Run views" tabs={panelTabs} selectedTab={selectedTab} onSelectTab={setSelectedTab} />
 
-          <ol className="max-h-80 space-y-1 overflow-y-auto rounded-lg border border-zinc-800 bg-zinc-900/60 p-2">
-            {run.steps.map((step, index) => {
-              const isCurrent = index === currentIndex;
-
-              return (
-                <li key={step.index} ref={isCurrent ? currentStepRef : undefined}>
-                  <button
-                    type="button"
-                    onClick={() => goTo(index)}
-                    className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm ${
-                      isCurrent ? "bg-zinc-800 text-zinc-50" : "text-zinc-400 hover:bg-zinc-800/50"
-                    }`}
-                  >
-                    <span className="w-5 shrink-0 text-right font-mono text-xs text-zinc-400">{index + 1}</span>
-                    <span className={`size-2 shrink-0 rounded-full ${colorClassByActionType[step.action.type]}`} />
-                    <span className="truncate">{describeAction(step.action)}</span>
-                    {step.error && <span className="ml-auto text-xs text-rose-400">error</span>}
+          <div role="tabpanel" id={`panel-${selectedTab}`} aria-labelledby={`tab-${selectedTab}`}>
+            {selectedTab === "screen" && (
+              <div className="space-y-3 p-4">
+                <div className="flex items-center justify-between text-xs text-zinc-400">
+                  <span>
+                    Step {currentIndex + 1} of {run.steps.length}
+                  </span>
+                  <button type="button" onClick={copyStepLink} className="rounded px-1.5 py-0.5 hover:bg-zinc-800 hover:text-zinc-100">
+                    {linkCopied ? "Link copied" : "Copy link to step"}
                   </button>
-                </li>
-              );
-            })}
-          </ol>
-        </aside>
+                </div>
+                <ScreenWithAction step={currentStep} viewport={run.viewport} />
+                <Filmstrip run={run} currentIndex={currentIndex} onSelectStep={goTo} />
+                <Scrubber steps={run.steps} durationMs={run.durationMs} currentIndex={currentIndex} onSelectStep={goTo} />
+                <PlaybackControls
+                  currentIndex={currentIndex}
+                  stepCount={run.steps.length}
+                  isPlaying={isPlaying}
+                  onPrevious={() => goTo(currentIndex - 1)}
+                  onNext={() => goTo(currentIndex + 1)}
+                  onTogglePlayback={togglePlayback}
+                />
+              </div>
+            )}
+            {selectedTab === "step-json" && <RawStep step={currentStep} />}
+            {selectedTab === "run-info" && <RunInfo run={run} />}
+          </div>
+        </section>
       </div>
     </div>
   );
