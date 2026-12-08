@@ -1,0 +1,99 @@
+{
+  "id": "hud-c2919f2cc906",
+  "task": {
+    "id": "cheapest-train-berlin-vienna",
+    "prompt": "Find the cheapest train from Berlin to Vienna on Monday 14 January and give its price."
+  },
+  "agent": {
+    "name": "scripted-hud-agent-c",
+    "model": "scripted-hud-agent-c"
+  },
+  "startedAt": "2026-12-08T09:12:00+00:00",
+  "durationMs": 17900,
+  "outcome": "success",
+  "reward": 1.0,
+  "viewport": {
+    "width": 1024,
+    "height": 640
+  },
+  "steps": [
+    {
+      "index": 0,
+      "atMs": 3600,
+      "screenshot": "/hud-screens/c2919f2cc9065246a5041c0a2ebd2c8a/0.png",
+      "thought": "Click the From field.",
+      "action": {
+        "type": "click",
+        "x": 330,
+        "y": 170
+      }
+    },
+    {
+      "index": 1,
+      "atMs": 5400,
+      "screenshot": "/hud-screens/c2919f2cc9065246a5041c0a2ebd2c8a/1.png",
+      "thought": "Enter the departure city.",
+      "action": {
+        "type": "type",
+        "text": "Berlin"
+      }
+    },
+    {
+      "index": 2,
+      "atMs": 7400,
+      "screenshot": "/hud-screens/c2919f2cc9065246a5041c0a2ebd2c8a/2.png",
+      "thought": "Now the To field.",
+      "action": {
+        "type": "click",
+        "x": 690,
+        "y": 170
+      }
+    },
+    {
+      "index": 3,
+      "atMs": 9100,
+      "screenshot": "/hud-screens/c2919f2cc9065246a5041c0a2ebd2c8a/3.png",
+      "thought": "Enter the destination.",
+      "action": {
+        "type": "type",
+        "text": "Vienna"
+      }
+    },
+    {
+      "index": 4,
+      "atMs": 11300,
+      "screenshot": "/hud-screens/c2919f2cc9065246a5041c0a2ebd2c8a/4.png",
+      "thought": "The date already shows Monday 14 January. Search.",
+      "action": {
+        "type": "click",
+        "x": 512,
+        "y": 240
+      }
+    },
+    {
+      "index": 5,
+      "atMs": 14700,
+      "screenshot": "/hud-screens/c2919f2cc9065246a5041c0a2ebd2c8a/5.png",
+      "thought": "Six trains, three visible. Scroll to see the rest before picking.",
+      "action": {
+        "type": "scroll",
+        "direction": "down",
+        "amount": 3,
+        "x": 512,
+        "y": 450
+      }
+    },
+    {
+      "index": 6,
+      "atMs": 17500,
+      "screenshot": "/hud-screens/c2919f2cc9065246a5041c0a2ebd2c8a/6.png",
+      "thought": "Fares are €74, €61, €58, €49, €39 and €66. The 15:15 train is cheapest.",
+      "action": {
+        "type": "answer",
+        "text": "€39 (the 15:15 train)"
+      }
+    }
+  ],
+  "graderNote": "Price matches the cheapest fare, €39.",
+  "isSample": true
+}

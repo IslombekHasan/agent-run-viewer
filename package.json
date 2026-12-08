@@ -9,6 +9,7 @@
     "lint": "eslint",
     "sample-data": "node scripts/generate-sample-runs.mjs",
     "import-hud": ".venv/bin/python scripts/import_hud_traces.py",
+    "hud-sample-data": ".venv/bin/python scripts/make_hud_sample_traces.py build/hud-sample-traces && .venv/bin/python scripts/import_hud_traces.py --sample build/hud-sample-traces",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test-stories": "vitest run --project storybook"

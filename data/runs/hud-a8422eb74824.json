@@ -1,0 +1,83 @@
+{
+  "id": "hud-a8422eb74824",
+  "task": {
+    "id": "enable-two-factor",
+    "prompt": "Turn on two-factor authentication in the account settings."
+  },
+  "agent": {
+    "name": "scripted-hud-agent-d",
+    "model": "scripted-hud-agent-d"
+  },
+  "startedAt": "2026-12-08T09:29:00+00:00",
+  "durationMs": 16500,
+  "outcome": "failure",
+  "reward": 0.0,
+  "viewport": {
+    "width": 1024,
+    "height": 640
+  },
+  "steps": [
+    {
+      "index": 0,
+      "atMs": 4000,
+      "screenshot": "/hud-screens/a8422eb74824536bb4a9c7ce4b7377cd/0.png",
+      "thought": "Sign-in codes are sent as notifications, so I'll check there.",
+      "action": {
+        "type": "click",
+        "x": 110,
+        "y": 180
+      }
+    },
+    {
+      "index": 1,
+      "atMs": 6900,
+      "screenshot": "/hud-screens/a8422eb74824536bb4a9c7ce4b7377cd/0.png",
+      "thought": "Not visible yet. Scroll down.",
+      "action": {
+        "type": "scroll",
+        "direction": "down",
+        "amount": 5,
+        "x": 600,
+        "y": 400
+      }
+    },
+    {
+      "index": 2,
+      "atMs": 9600,
+      "screenshot": "/hud-screens/a8422eb74824536bb4a9c7ce4b7377cd/2.png",
+      "thought": "Still nothing. Scroll further.",
+      "action": {
+        "type": "scroll",
+        "direction": "down",
+        "amount": 5,
+        "x": 600,
+        "y": 400
+      }
+    },
+    {
+      "index": 3,
+      "atMs": 12700,
+      "screenshot": "/hud-screens/a8422eb74824536bb4a9c7ce4b7377cd/3.png",
+      "thought": "The page doesn't move. Try the keyboard.",
+      "action": {
+        "type": "key",
+        "key": "End"
+      }
+    },
+    {
+      "index": 4,
+      "atMs": 15500,
+      "screenshot": "/hud-screens/a8422eb74824536bb4a9c7ce4b7377cd/4.png",
+      "thought": "Scroll once more.",
+      "action": {
+        "type": "scroll",
+        "direction": "down",
+        "amount": 10,
+        "x": 600,
+        "y": 400
+      }
+    }
+  ],
+  "graderNote": "Stopped after reaching the step limit. Two-factor authentication is still off; the agent never opened Security.",
+  "isSample": true
+}

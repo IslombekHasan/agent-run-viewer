@@ -1,0 +1,86 @@
+{
+  "id": "hud-1606d83cd012",
+  "task": {
+    "id": "cheapest-train-berlin-vienna",
+    "prompt": "Find the cheapest train from Berlin to Vienna on Monday 14 January and give its price."
+  },
+  "agent": {
+    "name": "scripted-hud-agent-d",
+    "model": "scripted-hud-agent-d"
+  },
+  "startedAt": "2026-12-08T09:17:00+00:00",
+  "durationMs": 14200,
+  "outcome": "failure",
+  "reward": 0.0,
+  "viewport": {
+    "width": 1024,
+    "height": 640
+  },
+  "steps": [
+    {
+      "index": 0,
+      "atMs": 3600,
+      "screenshot": "/hud-screens/1606d83cd0125e268454f58baad28902/0.png",
+      "thought": "Click the From field.",
+      "action": {
+        "type": "click",
+        "x": 330,
+        "y": 170
+      }
+    },
+    {
+      "index": 1,
+      "atMs": 5400,
+      "screenshot": "/hud-screens/1606d83cd0125e268454f58baad28902/1.png",
+      "thought": "Enter the departure city.",
+      "action": {
+        "type": "type",
+        "text": "Berlin"
+      }
+    },
+    {
+      "index": 2,
+      "atMs": 7400,
+      "screenshot": "/hud-screens/1606d83cd0125e268454f58baad28902/2.png",
+      "thought": "Now the To field.",
+      "action": {
+        "type": "click",
+        "x": 690,
+        "y": 170
+      }
+    },
+    {
+      "index": 3,
+      "atMs": 9100,
+      "screenshot": "/hud-screens/1606d83cd0125e268454f58baad28902/3.png",
+      "thought": "Enter the destination.",
+      "action": {
+        "type": "type",
+        "text": "Vienna"
+      }
+    },
+    {
+      "index": 4,
+      "atMs": 11300,
+      "screenshot": "/hud-screens/1606d83cd0125e268454f58baad28902/4.png",
+      "thought": "The date already shows Monday 14 January. Search.",
+      "action": {
+        "type": "click",
+        "x": 512,
+        "y": 240
+      }
+    },
+    {
+      "index": 5,
+      "atMs": 13800,
+      "screenshot": "/hud-screens/1606d83cd0125e268454f58baad28902/5.png",
+      "thought": "The cheapest of the listed trains is the 10:05 at €58.",
+      "action": {
+        "type": "answer",
+        "text": "€58 (the 10:05 train)"
+      }
+    }
+  ],
+  "graderNote": "Expected €39. The agent only compared the three trains on screen and never scrolled.",
+  "isSample": true
+}

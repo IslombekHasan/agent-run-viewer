@@ -84,12 +84,7 @@ How a trace maps to the viewer:
 
 Traces without an outcome span (a run still going, or one cut off) are skipped.
 
-`scripts/make_hud_test_trace.py` writes a scripted trace through the SDK's own step models and exporter, so the importer can be checked without Docker or API keys:
-
-```bash
-.venv/bin/python scripts/make_hud_test_trace.py /tmp/hud-test-traces
-npm run import-hud -- /tmp/hud-test-traces
-```
+`npm run hud-sample-data` writes six **scripted** traces through the SDK's own step models and exporter, then imports them with `--sample`, which labels them as scripted in the viewer. Two made-up agents (`scripted-hud-agent-c` and `-d`) do three browser tasks on drawn test pages: a docs search, a train-fare lookup and a settings change. Each task has one success and one failure: a zoom error the agent recovers from, an unfocused text field, a list it never scrolls, and a run that hits the step limit. The files on disk are exactly what `hud eval` writes, so this checks the importer without Docker, API keys or HUD credits. They are not real model runs.
 
 ## Storybook
 

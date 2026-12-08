@@ -1,0 +1,74 @@
+{
+  "id": "hud-5916591924ef",
+  "task": {
+    "id": "find-scheduled-reports-doc",
+    "prompt": "Find the docs page about scheduled reports and give its title."
+  },
+  "agent": {
+    "name": "scripted-hud-agent-d",
+    "model": "scripted-hud-agent-d"
+  },
+  "startedAt": "2026-12-08T09:04:00+00:00",
+  "durationMs": 13300,
+  "outcome": "failure",
+  "reward": 0.0,
+  "viewport": {
+    "width": 1024,
+    "height": 640
+  },
+  "steps": [
+    {
+      "index": 0,
+      "atMs": 3700,
+      "screenshot": "/hud-screens/5916591924ef5d3198f568342f762c62/0.png",
+      "thought": "I'll type the query straight away.",
+      "action": {
+        "type": "type",
+        "text": "scheduled reports"
+      }
+    },
+    {
+      "index": 1,
+      "atMs": 6900,
+      "screenshot": "/hud-screens/5916591924ef5d3198f568342f762c62/1.png",
+      "thought": "Nothing appeared in the box, so it had no focus. Click it first.",
+      "action": {
+        "type": "click",
+        "x": 512,
+        "y": 200
+      }
+    },
+    {
+      "index": 2,
+      "atMs": 9000,
+      "screenshot": "/hud-screens/5916591924ef5d3198f568342f762c62/2.png",
+      "thought": "Type the query again.",
+      "action": {
+        "type": "type",
+        "text": "scheduled reports"
+      }
+    },
+    {
+      "index": 3,
+      "atMs": 10600,
+      "screenshot": "/hud-screens/5916591924ef5d3198f568342f762c62/2.png",
+      "thought": "Search.",
+      "action": {
+        "type": "key",
+        "key": "Return"
+      }
+    },
+    {
+      "index": 4,
+      "atMs": 12900,
+      "screenshot": "/hud-screens/5916591924ef5d3198f568342f762c62/4.png",
+      "thought": "The top result should be the best match.",
+      "action": {
+        "type": "answer",
+        "text": "Report templates"
+      }
+    }
+  ],
+  "graderNote": "Expected \"Scheduled reports\", got \"Report templates\": the agent took the first result without reading it.",
+  "isSample": true
+}

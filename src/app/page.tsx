@@ -57,7 +57,7 @@ async function RunsPageContent({ searchParams }: PageProps<"/">) {
         <p className="mt-1 text-sm text-zinc-400">Pick a run to replay it, or tick two runs of the same task to compare them.</p>
         {showsSampleRuns && (
           <p className="mt-3 inline-block rounded-md bg-amber-500/10 px-3 py-1.5 text-xs text-amber-300 ring-1 ring-amber-500/30">
-            Showing scripted sample runs on a mock app. Put your own run files in data/runs to replace them.
+            Showing scripted sample runs, not real model runs: six on a mock app and six written through HUD&apos;s SDK. Put your own run files in data/runs to replace them.
           </p>
         )}
       </div>

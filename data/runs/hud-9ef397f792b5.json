@@ -1,0 +1,55 @@
+{
+  "id": "hud-9ef397f792b5",
+  "task": {
+    "id": "enable-two-factor",
+    "prompt": "Turn on two-factor authentication in the account settings."
+  },
+  "agent": {
+    "name": "scripted-hud-agent-c",
+    "model": "scripted-hud-agent-c"
+  },
+  "startedAt": "2026-12-08T09:25:00+00:00",
+  "durationMs": 7900,
+  "outcome": "success",
+  "reward": 1.0,
+  "viewport": {
+    "width": 1024,
+    "height": 640
+  },
+  "steps": [
+    {
+      "index": 0,
+      "atMs": 3700,
+      "screenshot": "/hud-screens/9ef397f792b55288bda2a2223e4d08e5/0.png",
+      "thought": "Two-factor settings usually live under Security.",
+      "action": {
+        "type": "click",
+        "x": 110,
+        "y": 210
+      }
+    },
+    {
+      "index": 1,
+      "atMs": 5800,
+      "screenshot": "/hud-screens/9ef397f792b55288bda2a2223e4d08e5/1.png",
+      "thought": "The switch is off. Turn it on.",
+      "action": {
+        "type": "click",
+        "x": 800,
+        "y": 300
+      }
+    },
+    {
+      "index": 2,
+      "atMs": 7500,
+      "screenshot": "/hud-screens/9ef397f792b55288bda2a2223e4d08e5/2.png",
+      "thought": "The switch is now blue, so it's on.",
+      "action": {
+        "type": "answer",
+        "text": "Two-factor authentication is on."
+      }
+    }
+  ],
+  "graderNote": "Two-factor authentication is enabled on the account.",
+  "isSample": true
+}

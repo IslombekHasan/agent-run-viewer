@@ -5,7 +5,9 @@ a span; the step spans carry the agent's reasoning, tool calls and tool results,
 span carries the model, status and reward. Screenshots arrive as images inside tool results.
 
 Run with the project's virtualenv, which has Pillow through the hud package:
-    .venv/bin/python scripts/import_hud_traces.py [trace_dir]
+    .venv/bin/python scripts/import_hud_traces.py [--sample] [trace_dir]
+
+--sample marks the imported runs as scripted, so the viewer labels them as not real model runs.
 """
 
 from __future__ import annotations
@@ -155,7 +157,7 @@ def to_viewer_action(name: str, arguments: dict[str, Any] | str | None) -> dict[
     return {"type": "tool", "name": name, "summary": summary, **position}
 
 
-def convert_trace(trace: TraceFile) -> dict[str, Any] | None:
+def convert_trace(trace: TraceFile, is_sample: bool = False) -> dict[str, Any] | None:
     if trace.root is None:
         print(f"  skipped {trace.trace_id}: no outcome yet (the run is still going or was cut off)")
         return None
@@ -271,12 +273,17 @@ def convert_trace(trace: TraceFile) -> dict[str, Any] | None:
     }
     if grader_note:
         run["graderNote"] = grader_note
+    if is_sample:
+        run["isSample"] = True
     return run
 
 
 def main() -> None:
     default_trace_directory = os.environ.get("HUD_TRACE_DIR") or str(Path.home() / ".hud" / "traces")
-    trace_directory = Path(sys.argv[1] if len(sys.argv) > 1 else default_trace_directory).expanduser()
+    arguments = sys.argv[1:]
+    is_sample = "--sample" in arguments
+    positional_arguments = [argument for argument in arguments if argument != "--sample"]
+    trace_directory = Path(positional_arguments[0] if positional_arguments else default_trace_directory).expanduser()
 
     trace_paths = sorted(trace_directory.glob("*.jsonl"))
     if not trace_paths:
@@ -286,7 +293,7 @@ def main() -> None:
     RUNS_DIRECTORY.mkdir(parents=True, exist_ok=True)
     imported_count = 0
     for path in trace_paths:
-        run = convert_trace(read_trace_file(path))
+        run = convert_trace(read_trace_file(path), is_sample)
         if run is None:
             continue
 

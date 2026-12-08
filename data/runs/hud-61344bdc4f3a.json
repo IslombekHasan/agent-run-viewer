@@ -1,0 +1,87 @@
+{
+  "id": "hud-61344bdc4f3a",
+  "task": {
+    "id": "find-scheduled-reports-doc",
+    "prompt": "Find the docs page about scheduled reports and give its title."
+  },
+  "agent": {
+    "name": "scripted-hud-agent-c",
+    "model": "scripted-hud-agent-c"
+  },
+  "startedAt": "2026-12-08T09:00:00+00:00",
+  "durationMs": 15600,
+  "outcome": "success",
+  "reward": 1.0,
+  "viewport": {
+    "width": 1024,
+    "height": 640
+  },
+  "steps": [
+    {
+      "index": 0,
+      "atMs": 4100,
+      "screenshot": "/hud-screens/61344bdc4f3a5c8ea663791da3746146/0.png",
+      "thought": "There is a search box in the middle. I'll click it.",
+      "action": {
+        "type": "click",
+        "x": 512,
+        "y": 200
+      }
+    },
+    {
+      "index": 1,
+      "atMs": 6300,
+      "screenshot": "/hud-screens/61344bdc4f3a5c8ea663791da3746146/1.png",
+      "thought": "Type the query.",
+      "action": {
+        "type": "type",
+        "text": "scheduled reports"
+      }
+    },
+    {
+      "index": 2,
+      "atMs": 8000,
+      "screenshot": "/hud-screens/61344bdc4f3a5c8ea663791da3746146/2.png",
+      "thought": "Submit the search.",
+      "action": {
+        "type": "key",
+        "key": "Return"
+      }
+    },
+    {
+      "index": 3,
+      "atMs": 11000,
+      "screenshot": "/hud-screens/61344bdc4f3a5c8ea663791da3746146/2.png",
+      "thought": "The result titles are small. I'll zoom in to read them.",
+      "action": {
+        "type": "tool",
+        "name": "computer",
+        "summary": "zoom {\"region\":[262,240,762,400]}"
+      },
+      "error": "zoom is not supported on this display"
+    },
+    {
+      "index": 4,
+      "atMs": 13400,
+      "screenshot": "/hud-screens/61344bdc4f3a5c8ea663791da3746146/3.png",
+      "thought": "Zoom failed, but the second result reads Scheduled reports. I'll open it to be sure.",
+      "action": {
+        "type": "click",
+        "x": 340,
+        "y": 302
+      }
+    },
+    {
+      "index": 5,
+      "atMs": 15200,
+      "screenshot": "/hud-screens/61344bdc4f3a5c8ea663791da3746146/4.png",
+      "thought": "The page title confirms it.",
+      "action": {
+        "type": "answer",
+        "text": "Scheduled reports"
+      }
+    }
+  ],
+  "graderNote": "Answer matches the expected page title.",
+  "isSample": true
+}
