@@ -2,6 +2,8 @@
 
 Replay and compare computer-use agent runs step by step: what the agent saw, what it thought, where it clicked, and what the environment answered.
 
+**Live demo:** https://agent-run-viewer.vercel.app
+
 Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4.
 
 ## What it does
@@ -101,7 +103,3 @@ npm run test-stories     # runs every story as a test in headless Chromium
 `test-stories` runs each story's interaction test (clicking a timeline step, picking two runs to compare, stepping with the arrow keys) and an axe accessibility check, which fails on any WCAG violation such as low color contrast.
 
 Storybook builds with Vite rather than Turbopack, so `.storybook/main.ts` adds Tailwind's Vite plugin.
-
-## Next steps
-
-- **Deploy** to Vercel and link it from LinkedIn Featured.
